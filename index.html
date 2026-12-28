@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moed Ready: the event planning app for ministries</title>
+<meta name="description" content="Moed Ready helps small and large ministries plan their events in one place: schedule, volunteers, speakers, worship, vendors and budget.">
+<meta property="og:title" content="Moed Ready">
+<meta property="og:description" content="The event planning app for ministries. Schedule, volunteers, speakers, worship, vendors and budget in one place.">
+<meta property="og:image" content="icon-512.png">
+<meta name="theme-color" content="#D7131D">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+:root{
+  --red:#D7131D; --red-dark:#A80F16; --red-tint:#FCF3F3; --red-line:#F3D9DA;
+  --ink:#121417; --muted:#5E6570; --line:#E7E9EC; --soft:#F6F7F8; --white:#FFFFFF;
+  --serif:"Source Serif 4",ui-serif,"New York","Iowan Old Style",Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--red)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{scroll-margin-top:76px}
+
+/* the wordmark: a red pill with white bold letters */
+.pill{display:inline-flex;align-items:center;background:var(--red);color:#fff;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:9px 18px;font-size:14px;line-height:1;text-decoration:none;white-space:nowrap}
+.pill.big{font-size:clamp(15px,2.2vw,19px);padding:13px 26px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:14px 26px;border:2px solid var(--red);line-height:1.1;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--red)}
+.btn.ghost:hover{background:var(--red-tint)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+:focus-visible{outline:3px solid rgba(215,19,29,.35);outline-offset:3px}
+
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+header.top nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+header.top nav a.lnk{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+header.top nav a.lnk:hover{color:var(--red)}
+
+.hero{padding:64px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,62px);margin-top:22px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{font-size:clamp(17px,1.7vw,20px);color:var(--muted);margin-top:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .note{font-size:14px;color:var(--muted);margin-top:14px}
+.hero .shot{justify-self:center;position:relative}
+.hero .shot::before{content:"";position:absolute;inset:8% -14% -6% -14%;background:radial-gradient(closest-side,var(--red-tint),rgba(252,243,243,0));z-index:0}
+
+.phone{position:relative;z-index:1;width:100%;max-width:290px;border-radius:38px;padding:9px;background:#16181C;box-shadow:0 30px 60px -20px rgba(120,20,25,.35),0 10px 24px -10px rgba(18,20,23,.3)}
+.phone img{border-radius:30px;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;background:var(--soft)}
+
+.band{padding:72px 0}
+.band.tint{background:var(--red-tint);border-top:1px solid var(--red-line);border-bottom:1px solid var(--red-line)}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.band h2{font-size:clamp(28px,3.6vw,40px);margin-top:10px}
+.band .lede{color:var(--muted);margin-top:12px;max-width:40em;font-size:18px}
+.center{text-align:center}
+.center .lede{margin-left:auto;margin-right:auto}
+
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px;margin-top:48px}
+.shots figure{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.shots .phone{max-width:250px}
+.shots figcaption{margin-top:20px;max-width:17em}
+.shots figcaption b{display:block;font-family:var(--serif);font-size:21px;line-height:1.2}
+.shots figcaption span{display:block;color:var(--muted);font-size:15.5px;margin-top:6px;line-height:1.5}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.tile .ic{width:42px;height:42px;border-radius:12px;background:var(--red-tint);color:var(--red);display:grid;place-items:center;margin-bottom:14px}
+.tile .ic svg{width:22px;height:22px}
+.tile b{display:block;font-size:17px}
+.tile span{display:block;color:var(--muted);font-size:15px;margin-top:4px;line-height:1.5}
+
+.heart .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.heart p + p{margin-top:16px}
+.heart .body{color:#2B2F36;font-size:18px;margin-top:18px}
+.verse{background:#fff;border:1px solid var(--red-line);border-radius:20px;padding:34px 30px;text-align:center}
+.verse blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,28px);line-height:1.35}
+.verse cite{display:block;font-style:normal;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-top:14px}
+.verse .mean{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;color:var(--muted);font-size:15.5px;line-height:1.55}
+.verse .mean b{color:var(--ink)}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:12px;font-size:15px}
+.step b{display:block;font-size:17px}
+.step span{display:block;color:var(--muted);font-size:15px;margin-top:4px;line-height:1.5}
+.get .cta{justify-content:center;margin-top:34px}
+
+footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+footer .r{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none;font-weight:600}
+footer a:hover{color:var(--red)}
+
+@media (max-width:900px){
+  .hero{padding:36px 0 24px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px;text-align:center}
+  .hero .sub{margin-left:auto;margin-right:auto}
+  .cta{justify-content:center}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heart .wrap{grid-template-columns:1fr;gap:32px}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .band{padding:56px 0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  header.top nav a.lnk{display:none}
+  .shots{grid-template-columns:1fr;gap:40px}
+  .shots .phone{max-width:240px}
+  .steps{grid-template-columns:1fr}
+  .grid{gap:12px}
+  .tile{padding:18px 16px}
+  footer .r{margin-left:0}
+}
+@media (max-width:380px){
+  .grid{grid-template-columns:1fr}
+  .pill{font-size:12.5px;padding:8px 14px}
+  .btn.sm{padding:9px 14px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="pill" href="#top" aria-label="Moed Ready, back to top">Moed Ready</a>
+    <nav>
+      <a class="lnk" href="#inside">Inside The App</a>
+      <a class="lnk" href="#heart">Our Heart</a>
+      <a class="btn sm" data-app href="https://solomonrowland.github.io/moed-ready/">Download The App</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill big">Moed Ready</span>
+      <h1>Every ministry event, <em>planned and ready.</em></h1>
+      <p class="sub">Moed Ready is an app for ministries of any size. Plan your event in one place: the schedule, volunteers, speakers, worship, vendors and budget.</p>
+      <div class="cta">
+        <a class="btn" data-app href="https://solomonrowland.github.io/moed-ready/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Download The App
+        </a>
+        <a class="btn ghost" href="#inside">See Inside</a>
+      </div>
+      <p class="note">Works on iPhone, Android and any computer.</p>
+    </div>
+    <div class="shot">
+      <div class="phone"><img src="img/event.webp" width="780" height="1688" alt="A Moed Ready event page for a tent revival, showing 18 days to go, tasks done and the heart of the event."></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="inside">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Inside The App</p>
+      <h2>Everything for the event, in one place.</h2>
+      <p class="lede">No more binders, group texts and scattered spreadsheets. Your whole team works from the same page.</p>
+    </div>
+    <div class="shots">
+      <figure>
+        <div class="phone"><img loading="lazy" src="img/home.webp" width="780" height="1688" alt="Home screen with upcoming events and items that need attention."></div>
+        <figcaption><b>Home</b><span>What is coming up, what is due this week, and what needs your attention.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img loading="lazy" src="img/events.webp" width="780" height="1688" alt="Events list with upcoming and past events."></div>
+        <figcaption><b>Events</b><span>Every gathering on one list, from a prayer night to a four-day revival.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img loading="lazy" src="img/event.webp" width="780" height="1688" alt="An event page showing days to go, tasks done and the heart of the event."></div>
+        <figcaption><b>The Event Page</b><span>Days to go, tasks done, and the heart behind the event, front and center.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img loading="lazy" src="img/agenda.webp" width="780" height="1688" alt="A day agenda listing opening prayer, worship, offering and the message."></div>
+        <figcaption><b>Agenda</b><span>A run of show for each day: prayer, worship, the message and the altar call.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img loading="lazy" src="img/volunteers.webp" width="780" height="1688" alt="Volunteer page with a sign-up link, a volunteer goal and the volunteer team."></div>
+        <figcaption><b>Volunteers</b><span>Share a sign-up link, track your goal, and see who is serving where.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img loading="lazy" src="img/people.webp" width="780" height="1688" alt="People directory listing volunteers, worship team members and vendors."></div>
+        <figcaption><b>People</b><span>Volunteers, speakers, worship team and vendors in one directory.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="organize">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">What You Can Organize</p>
+      <h2>From the first plan to the last chair put away.</h2>
+    </div>
+    <div class="grid">
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><b>Schedule And Agenda</b><span>Set-up days, service times and a run of show for every day.</span></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.600c2.4.2 4 1.8 4.5 4.4"/></svg></div><b>Volunteers</b><span>Sign-ups with no account needed, shifts, meals and check-in.</span></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></div><b>Speakers And Worship</b><span>Guest speakers, worship leaders and set lists for each service.</span></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg></div><b>Vendors And Equipment</b><span>Tents, sound, restrooms and rentals, with who to call and what is owed.</span></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5 11.2 14 15.5 9"/><rect x="4" y="3.5" width="16" height="17" rx="3"/></svg></div><b>Tasks</b><span>Who is doing what and by when, so nothing is left to the last night.</span></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.300c-.5-.9-1.5-1.4-2.8-1.4-1.7 0-2.9.8-2.9 2s1 1.7 2.9 2.1 2.9.9 2.9 2.1-1.2 2-2.9 2c-1.4 0-2.5-.6-3-1.600M12 6v1.900M12 16.100V18"/></svg></div><b>Budget And Offerings</b><span>Planned costs, payments due and offerings received, in plain numbers.</span></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.500s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.800a4.3 4.3 0 0 1 7.5 2.700c0 5.6-7.5 10-7.5 10z"/></svg></div><b>Prayer</b><span>The theme, the Scripture and the needs you are praying over.</span></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="4.5" r="1.5"/><circle cx="12" cy="19.5" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="19.5" cy="12" r="1.5"/></svg></div><b>Your Board</b><span>For ministries with a board: meetings, minutes and votes, kept in order.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint heart" id="heart">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Our Heart</p>
+      <h2>Built to further the Kingdom.</h2>
+      <div class="body">
+        <p>A gathering that reaches people does not happen by accident. Someone secures the place, lines up the worship team, feeds the volunteers and counts the cost. That work is ministry too.</p>
+        <p>We built Moed Ready so that work is lighter. Whether you are a handful of people planning a prayer night or a large team putting on a revival, you should have a simple, well-made tool to organize it.</p>
+        <p>When the details are in order, your people are free to give their attention to what matters most: the ones who are coming, and the Lord who is drawing them.</p>
+      </div>
+    </div>
+    <div class="verse">
+      <blockquote>&ldquo;To make ready a people prepared for the Lord.&rdquo;</blockquote>
+      <cite>Luke 1:17</cite>
+      <p class="mean"><b>Moed</b> (mo-ED) is the Hebrew word for an appointed gathering. Moed Ready means ready for the appointed gathering.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band get" id="get">
+  <div class="wrap center">
+    <p class="eyebrow">Get The App</p>
+    <h2>On your phone in under a minute.</h2>
+    <p class="lede">Moed Ready installs straight from your browser, so there is nothing to wait for and updates arrive automatically.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Open the app</b><span>Tap Download The App on your phone. It opens in your browser.</span></div>
+      <div class="step"><div class="n">2</div><b>Add it to your Home Screen</b><span>On iPhone, tap Share, then Add to Home Screen. On Android, tap the menu, then Install App.</span></div>
+      <div class="step"><div class="n">3</div><b>Create your account</b><span>Set up your ministry, add your first event, and invite your team.</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn" data-app href="https://solomonrowland.github.io/moed-ready/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+        Download The App
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="pill">Moed Ready</span>
+    <span>&copy; <span id="yr">2026</span> Moed Ready. A project of GGG Ministries.</span>
+    <span class="r"><a href="#inside">Inside The App</a><a href="#heart">Our Heart</a><a data-app href="https://solomonrowland.github.io/moed-ready/">Open The App</a></span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
