@@ -1,4 +1,4 @@
-# Renders the Moed Ready quick tour: 1920x1080, 30 fps, piped to ffmpeg.
+# Renders the Table & Task quick tour: 1920x1080, 30 fps, piped to ffmpeg.
 # Scene lengths come from durations.json (written by tournarrate.py) so each slide lasts as long as its line.
 import subprocess, sys, os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -15,8 +15,8 @@ F_EYE = ImageFont.truetype(IB, 26); F_H = ImageFont.truetype(CB, 78); F_B = Imag
 RED = (200, 22, 32); INK = (20, 22, 26); MUTED = (92, 98, 108); BG = (245, 243, 240)
 
 SCENES = [
-  ('title', 6.5, None, '', 'Moed Ready', 'Ministry events, planned and ready.'),
-  ('text', 7.5, None, 'WHY IT EXISTS', 'Events take more than a calendar.', 'Volunteers, meals, tasks and money usually live in group texts, spreadsheets and sticky notes. Moed Ready brings them together.'),
+  ('title', 6.5, None, '', 'Table & Task', 'Ministry events, planned and ready.'),
+  ('text', 7.5, None, 'WHY IT EXISTS', 'Events take more than a calendar.', 'Volunteers, meals, tasks and money usually live in group texts, spreadsheets and sticky notes. Table & Task brings them together.'),
   ('shot', 7, 's01-home', 'HOME', 'Your ministry at a glance.', 'See what’s next, what needs attention and this week’s tasks the moment you open it.'),
   ('shot', 7, 's04-wiz-needs', 'CREATE', 'Start with a short walkthrough.', 'The basics, then yes or no for each part. The event only shows what you need.'),
   ('shot', 7, 's05-overview', 'ORGANIZE', 'Every event gets its own workspace.', 'The theme, purpose and key verse sit right on top.'),
