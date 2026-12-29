@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tour-src/
+
+Sitemap: https://tableandtask.com/sitemap.xml
