@@ -82,6 +82,7 @@ header.top nav a.lnk:hover{color:var(--red)}
 .video{max-width:880px;margin:36px auto 0;border-radius:16px;overflow:hidden;background:#111;aspect-ratio:16/9;box-shadow:0 30px 60px -24px rgba(60,45,25,.28),0 10px 24px -12px rgba(18,20,23,.25)}
 .video video{display:block;width:100%;height:100%}
 .vnote{color:var(--muted);font-size:14px;margin-top:16px;text-wrap:balance}
+.vbtn{margin-top:14px}.vbtn .btn{cursor:pointer;font-family:inherit}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;margin-top:40px}
 .shots figure{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
 .shots .phone{max-width:250px}
@@ -181,7 +182,7 @@ footer a:hover{color:var(--red)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
           Download The App
         </a>
-        <a class="btn ghost" href="#tour"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch The Tour</a>
+        <a class="btn ghost" href="#tour"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>See It In Action</a>
       </div>
       <p class="note">Works on iPhone, Android and any computer.</p>
     </div>
@@ -193,10 +194,11 @@ footer a:hover{color:var(--red)}
 
 <section class="band tint tour" id="tour">
   <div class="wrap center">
-    <p class="eyebrow">Watch The Tour</p>
-    <h2>A short walk through the app.</h2>
-    <div class="video"><video controls playsinline preload="metadata" poster="tour-poster.jpg"><source src="tour.mp4" type="video/mp4">Your browser cannot play this video. <a href="tour.mp4">Open the video file</a>.</video></div>
-    <p class="vnote">Under two minutes, with narration. Turn your sound on.</p>
+    <p class="eyebrow">See It In Action</p>
+    <h2>A quick look at the app.</h2>
+    <div class="video"><video id="tourvid" muted loop playsinline preload="metadata" poster="loop-poster.jpg" aria-label="A silent one-minute look at Table &amp; Task: the heart of the event, tasks, contacts, volunteers, QR codes, sign-up pages, email, text reminders, prayer and declarations."><source src="loop.mp4" type="video/mp4">Your browser cannot play this video. <a href="loop.mp4">Open the video file</a>.</video></div>
+    <p class="vnote" id="tournote">Plays by itself with no sound.</p>
+    <p class="vbtn"><button type="button" class="btn ghost sm" id="tourswap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Watch The Full Tour With Sound</span></button></p>
   </div>
 </section>
 
@@ -320,6 +322,20 @@ footer a:hover{color:var(--red)}
 </footer>
 
 <script>
+// The tour: a silent loop that plays while it is on screen. The button swaps in the narrated tour and back.
+(function(){
+  var v=document.getElementById('tourvid'),b=document.getElementById('tourswap'),n=document.getElementById('tournote');if(!v||!b)return;
+  var full=false,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still){v.controls=true;n.textContent='Press play to watch. There is no sound.';}
+  else if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(full)return;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}else v.pause();});},{threshold:.35}).observe(v);}
+  else{v.autoplay=true;var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}
+  b.addEventListener('click',function(){
+    full=!full;v.pause();
+    if(full){v.loop=false;v.muted=false;v.controls=true;v.poster='tour-poster.jpg';v.src='tour.mp4';n.textContent='Under two minutes, with narration. Turn your sound on.';b.querySelector('span').textContent='Back To The Silent Loop';}
+    else{v.loop=true;v.muted=true;v.controls=still;v.poster='loop-poster.jpg';v.src='loop.mp4';n.textContent=still?'Press play to watch. There is no sound.':'Plays by itself with no sound.';b.querySelector('span').textContent='Watch The Full Tour With Sound';}
+    v.load();var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});
+  });
+})();
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>

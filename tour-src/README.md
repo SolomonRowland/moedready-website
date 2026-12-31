@@ -9,3 +9,7 @@ Builds `tour.mp4`, the under-two-minute narrated tour shown on the website. The 
 5. Encode the sound: `ffmpeg -i raw.mp4 -c:v copy -af "highpass=f=70,alimiter=limit=0.9" -ar 48000 -c:a aac -b:a 192k -movflags +faststart ../tour.mp4`. Do not use loudnorm here: it lifts the silence between lines into an audible hiss.
 
 The spoken lines are in `LINES` in `tournarrate.py`, and the on-screen text is in `SCENES` in `tourvideo.py`, one entry per scene in the same order. Each scene lasts as long as its spoken line, so keep the total under two minutes.
+
+## The silent loop
+
+`loop.mp4` is the 56-second silent loop that plays by itself on the website and in the app's Help Center. After step 2 above, run `node loopcap.js` for its extra screens, then `python3 mkloop.py && python3 loop.py loop-raw.mp4`, then `ffmpeg -i loop-raw.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -an -movflags +faststart ../loop.mp4`. Its scenes are in `SC` in `mkloop.py`.
